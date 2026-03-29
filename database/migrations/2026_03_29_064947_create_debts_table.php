@@ -4,6 +4,8 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
+
+
 return new class extends Migration
 {
     /**
@@ -13,6 +15,14 @@ return new class extends Migration
     {
         Schema::create('debts', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('user_id')->constrained()->onDelete('cascade');         
+            $table->foreignId('person_id')->constrained('people')->onDelete('cascade');
+            $table->enum('type',['given','taken']);
+            $table->decimal('amount',10,2);
+            $table->text('note')->nullable();
+            $table->date('date');
+            $table->boolean('is_settled')->default(false);
+            $table->timestamp('settled_at')->nullable();
             $table->timestamps();
         });
     }
